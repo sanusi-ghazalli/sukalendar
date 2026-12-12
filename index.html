@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#1e4fa3" />
+  <title>Sukalendar v1.0 — Multi-Calendar Date Converter</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@500;700&family=Noto+Sans+SC:wght@500;700&family=Noto+Sans+Tamil:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to calendar converter</a>
+  <main id="main-content">
+    <header>
+      <div class="brand">
+        <img src="assets/logo-3x3.png" alt="Sukalendar 3x3 grid emblem" class="brand-logo" width="44" height="44" />
+        <div>
+          <h1>Sukalendar</h1>
+          <p>v1.0 · One date, five calendars.</p>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch to dark theme" title="Toggle theme">🌙</button>
+    </header>
+
+    <section class="picker" aria-label="Date selection">
+      <label for="dateInput">Gregorian date</label>
+      <div class="picker-row">
+        <button type="button" class="step" id="prevBtn" aria-label="Previous day">‹</button>
+        <input type="date" id="dateInput" min="1000-01-01" max="2999-12-31" />
+        <button type="button" class="step" id="nextBtn" aria-label="Next day">›</button>
+      </div>
+      <div class="picker-actions">
+        <div class="action-group">
+          <button type="button" class="today-btn" id="todayBtn">Today</button>
+          <button type="button" class="secondary-btn" id="copyAllBtn">Copy All</button>
+        </div>
+        <span class="rel" id="relText" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <div id="results" aria-live="polite">
+      <article class="card jp">
+        <div class="card-head">
+          <h2 class="card-title">Japanese calendar · 和暦 Gengō</h2>
+          <button type="button" class="copy-btn" data-copy="jpOutput">Copy</button>
+        </div>
+        <div class="card-value" id="jpOutput" lang="ja">–</div>
+        <div class="card-sub" id="jpRomajiOutput">–</div>
+      </article>
+
+      <article class="card my">
+        <div class="card-head">
+          <h2 class="card-title">Malay · Bahasa Melayu</h2>
+          <button type="button" class="copy-btn" data-copy="myOutput">Copy</button>
+        </div>
+        <div class="card-value" id="myOutput" lang="ms">–</div>
+      </article>
+
+      <article class="card hj">
+        <div class="card-head">
+          <h2 class="card-title">Hijri · Takwim Hijrah</h2>
+          <div class="adjust" role="group" aria-label="Adjust Hijri date">
+            <button type="button" id="hijriMinusBtn" aria-label="Subtract one day from Hijri date">−</button>
+            <output id="hijriOffsetLabel">0d</output>
+            <button type="button" id="hijriPlusBtn" aria-label="Add one day to Hijri date">+</button>
+          </div>
+        </div>
+        <div class="card-value" id="hijriOutput" lang="ms">–</div>
+        <p class="hint">Calculated with Umm al-Qura. Local moon sighting can differ by a day, so adjust up to ±2 days.</p>
+        <div style="margin-top:10px"><button type="button" class="copy-btn" data-copy="hijriOutput">Copy</button></div>
+      </article>
+
+      <article class="card cn">
+        <div class="card-head">
+          <h2 class="card-title">Chinese lunar · 农历 Nónglì</h2>
+          <button type="button" class="copy-btn" data-copy="cnOutput">Copy</button>
+        </div>
+        <div class="card-value" id="cnOutput" lang="zh-CN">–</div>
+        <div class="card-sub" id="cnSubOutput">–</div>
+      </article>
+
+      <article class="card ta">
+        <div class="card-head">
+          <h2 class="card-title">Tamil · தமிழ் நாட்காட்டி</h2>
+          <button type="button" class="copy-btn" data-copy="taOutput">Copy</button>
+        </div>
+        <div class="card-value" id="taOutput" lang="ta">–</div>
+        <div class="card-sub" id="taSubOutput">–</div>
+        <p class="hint">Tamil months follow the sun’s transit, so a month can start a day earlier or later than shown here.</p>
+      </article>
+    </div>
+
+    <footer>
+      Sukalendar v1.0 · Client-side multi-calendar converter
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

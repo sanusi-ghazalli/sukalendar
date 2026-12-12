@@ -1,0 +1,23 @@
+{
+  "name": "Sukalendar \u2014 Multi-Calendar Converter",
+  "short_name": "Sukalendar",
+  "description": "Convert any date across Gregorian, Malay, Hijri, Japanese Geng\u014d, Chinese Lunar, and Tamil calendars.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#eef1f4",
+  "theme_color": "#1E4FA3",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
