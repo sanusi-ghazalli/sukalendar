@@ -1,8 +1,7 @@
-# sukalendar
-📅 Multi-calendar date converter (Gregorian, Japanese Gengō, Malay, Hijri, Chinese Lunar, and Tamil) — v1.0
+
 
 # Sukalendar v1.0
-
+📅 Multi-calendar date converter (Gregorian, Japanese Gengō, Malay, Hijri, Chinese Lunar, and Tamil) — v1.0
 A lightweight, client-side multi-calendar date converter featuring a 3×3 grid emblem inspired by traditional calendar blocks.
 
 ## Calendars Supported
