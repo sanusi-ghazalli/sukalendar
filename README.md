@@ -30,5 +30,5 @@ Because **Sukalendar v1.0** runs completely in the browser with no build step re
 
 1. Clone or download the repository:
    ```bash
-   git clone [https://github.com/](https://github.com/)sanus-ghazalli/sukalendar.git
+   git clone [https://github.com/](https://github.com/)sanusi-ghazalli/sukalendar.git
    cd sukalendar
